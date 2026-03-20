@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Saniya ❤️</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    overflow: hidden;
+    background: #000; /* Solid black base for best contrast */
+}
+
+/* Text Protection: Shadows make text readable on any image */
+h1, h2, p {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0px 0px 10px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    z-index: 10;
+}
+
+.active { display: flex; animation: fadeIn 0.8s ease-in; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Pop Animation for Screen 5 */
+.pop-line {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin: 12px 0;
+}
+
+.pop-line.show { opacity: 1; transform: scale(1); }
+
+/* Improved Buttons for High Contrast */
+button {
+    padding: 14px 30px;
+    border: 2px solid white;
+    border-radius: 50px;
+    background: #ff4d6d; /* Strong Pink Background */
+    color: white;         /* White Text */
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #ff758f;
+    box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+}
+
+/* Specialized No Button */
+#noBtn {
+    background: #444; 
+    border-color: #666;
+}
+
+/* Slideshow - Added Darker Overlay */
+.slideshow { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; 
+}
+.slideshow::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* This darkens the photos so white text stands out */
+    z-index: 2;
+}
+
+.slide { 
+    position: absolute; width: 100%; height: 100%; object-fit: cover; 
+    opacity: 0; transition: 1.5s ease-in-out; 
+}
+.activeSlide { opacity: 1; }
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp 6s linear infinite;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop><source src="song.mp3" type="audio/mpeg"></audio>
+
+<!-- Screen 1 -->
+<div class="screen active" id="screen1">
+    <h1 style="font-size: 3rem; color: #ff4d6d;">Hey Saniya ❤️</h1>
+    <p style="font-size: 1.3rem;">I have a small message for you...</p>
+    <button onclick="nextScreen(2)">Open Message ✨</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="screen2">
+    <h2 id="typeText" style="font-size: 1.8rem; max-width: 80%;"></h2>
+    <button onclick="nextScreen(3)">Next ➡</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="screen3">
+    <div class="slideshow">
+        <img class="slide activeSlide" src="photo1.jpg">
+        <img class="slide" src="photo2.jpg">
+        <img class="slide" src="photo3.jpg">
+    </div>
+    <div style="z-index: 5; text-align: center;">
+        <h2 style="font-size: 2.8rem; margin-bottom: 20px;">Our Memories 💫</h2>
+        <button onclick="nextScreen(4)">One More Thing...</button>
+    </div>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen" id="screen4">
+    <h1 style="font-size: 3rem; color: #ff4d6d;">I’m really sorry 😔</h1>
+    <p style="font-size: 1.4rem; margin-top: 10px;">I promise to make things right.</p>
+    <button onclick="nextScreen(5)">Final Note</button>
+</div>
+
+<!-- Screen 5 -->
+<div class="screen" id="screen5">
+    <p class="pop-line" style="font-size: 1.2rem;">sorry madam please maanjao...!</p>
+    <p class="pop-line" style="font-size: 1.2rem;">Please meri malkin 😁</p>
+    <p class="pop-line" style="font-size: 1.2rem;">I promise to be better this time 💯</p>
+    <p class="pop-line" style="font-size: 1.2rem;">Please hamesha mere saath rehna ❤️</p>
+    <h1 class="pop-line" style="color: #ff4d6d; font-size: 2.5rem;">I love you ummaah...</h1>
+    <h2 class="pop-line" style="font-weight: 300;">— Tumhara idiot Pravesh</h2>
+    <h1 class="pop-line" style="margin-top: 20px;">Will you smile for me again? 😊</h1>
+    
+    <div style="display: flex; gap: 20px;">
+        <button class="pop-line" id="yesBtn" onclick="celebrate()">YES</button>
+        <button class="pop-line" id="noBtn" onmouseover="moveNoButton()">No</button>
+    </div>
+</div>
+
+<script>
+let current = 1;
+let typed = false;
+
+function nextScreen(num) {
+    document.getElementById("screen" + current).classList.remove("active");
+    document.getElementById("screen" + num).classList.add("active");
+    current = num;
+
+    let music = document.getElementById("music");
+    if (music.paused) { music.volume = 0.4; music.play(); }
+
+    if (num === 2 && !typed) { typeEffect(); typed = true; }
+    if (num === 5) { revealScreen5(); }
+}
+
+function revealScreen5() {
+    const lines = document.querySelectorAll('#screen5 .pop-line');
+    lines.forEach((line, index) => {
+        setTimeout(() => { line.classList.add('show'); }, index * 1000);
+    });
+}
+
+function typeEffect() {
+    let text = "I didn't want to lose you... you're my world 😔";
+    let i = 0, speed = 60;
+    function typing() {
+        if (i < text.length) {
+            document.getElementById("typeText").innerHTML += text.charAt(i);
+            i++; setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+function moveNoButton() {
+    const noBtn = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function celebrate() {
+    alert("will you marry me? 🙈❤️");
+    for(let i=0; i<30; i++) { setTimeout(createHeart, i * 100); }
+}
+
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💖", "💝"][Math.floor(Math.random()*3)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 500);
+
+// Slideshow Loop
+setInterval(() => {
+    if (current === 3) {
+        let slides = document.querySelectorAll(".slide");
+        let active = document.querySelector(".activeSlide");
+        let nextIndex = Array.from(slides).indexOf(active) + 1;
+        if (nextIndex >= slides.length) nextIndex = 0;
+        
+        active.classList.remove("activeSlide");
+        slides[nextIndex].classList.add("activeSlide");
+    }
+}, 3000);
+</script>
+</body>
+</html>
